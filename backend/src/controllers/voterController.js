@@ -22,11 +22,32 @@ exports.uploadCSV = async (req, res) => {
         const filePath = req.file.path;
         const filename = req.file.originalname;
 
+        // Ensure we have a valid UUID for the database
+        // The frontend dev fallback uses 'dev-admin-001' which is invalid
+        let uploadedBy = req.user && req.user.id;
+
+        // Very basic check if it is a UUID format
+        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(uploadedBy);
+
+        if (!isUuid) {
+            // Find a valid admin user in the database to attribute this upload to
+            try {
+                const adminResult = await db.query('SELECT id FROM admin_users LIMIT 1');
+                if (adminResult.rows.length > 0) {
+                    uploadedBy = adminResult.rows[0].id;
+                } else {
+                    throw new Error("No admin user found in database to assign upload to.");
+                }
+            } catch (err) {
+                return res.status(500).json({ success: false, error: 'Database error: Could not verify user' });
+            }
+        }
+
         // Create upload batch record
         const batchResult = await db.query(
             `INSERT INTO upload_batches (filename, uploaded_by, status) 
        VALUES ($1, $2, 'processing') RETURNING id`,
-            [filename, req.user.id]
+            [filename, uploadedBy]
         );
 
         batchId = batchResult.rows[0].id;

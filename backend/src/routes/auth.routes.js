@@ -12,7 +12,7 @@ const router = express.Router();
 const DEV_ADMIN = {
     id: 'dev-admin-001',
     email: 'admin@governance.local',
-    password_hash: '$2b$10$Biw3l7BdOEF6eUxtQk27I.AWxBwg2AI2Gk3Nd//DA0nKaBac.JXsC',
+    password_hash: '$2b$10$3XmvNU70l48sfqgqUPpQnOpJC09O0mLboyCHHhyX0UQfg0.NYyp7a',
     full_name: 'System Administrator',
     role: 'admin'
 };

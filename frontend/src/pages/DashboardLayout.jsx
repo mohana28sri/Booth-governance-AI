@@ -3,14 +3,17 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
     LayoutDashboard, Upload, MapPin, Users,
-    ShieldCheck, LogOut, Menu, X, ChevronRight
+    ShieldCheck, LogOut, Menu, X, ChevronRight, Zap, Map as MapIcon
 } from 'lucide-react'
+import GovAIChatbot from '../components/GovAIChatbot'
 
 const NAV = [
     { to: '/overview', icon: LayoutDashboard, label: 'Overview' },
     { to: '/upload', icon: Upload, label: 'Upload Data' },
     { to: '/booths', icon: MapPin, label: 'Booth Stats' },
     { to: '/voters', icon: Users, label: 'Voter List' },
+    { to: '/simulator', icon: Zap, label: 'AI Simulator' },
+    { to: '/map', icon: MapIcon, label: 'Spatial Map' },
 ]
 
 export default function DashboardLayout() {
@@ -104,10 +107,13 @@ export default function DashboardLayout() {
                     </div>
                 </header>
 
-                <main className="flex-1 overflow-y-auto p-6">
+                <main className="flex-1 overflow-y-auto p-6 relative">
                     <Outlet />
                 </main>
             </div>
+
+            {/* Global Chatbot */}
+            <GovAIChatbot />
         </div>
     )
 }

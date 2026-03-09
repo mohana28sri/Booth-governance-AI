@@ -10,8 +10,8 @@ const COLORS = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff']
 
 function StatCard({ icon: Icon, label, value, sub, color = 'primary' }) {
     return (
-        <div className="stat-card flex items-start gap-4">
-            <div className={`w-11 h-11 rounded-xl bg-${color}-900/50 border border-${color}-700/30 flex items-center justify-center shrink-0`}>
+        <div className="stat-card flex items-start gap-4 glass">
+            <div className={`w-11 h-11 rounded-xl bg-${color}-900/50 border border-${color}-700/30 flex items-center justify-center shrink-0 animate-float`}>
                 <Icon className={`w-5 h-5 text-${color}-400`} />
             </div>
             <div className="min-w-0">
@@ -136,7 +136,7 @@ export default function Overview() {
                 </div>
 
                 {/* Gender pie chart */}
-                <div className="card">
+                <div className="card glass">
                     <h2 className="text-base font-semibold text-slate-200 mb-4">Gender Split</h2>
                     <ResponsiveContainer width="100%" height={220}>
                         <PieChart>

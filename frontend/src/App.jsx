@@ -7,6 +7,8 @@ import Overview from './pages/Overview'
 import UploadData from './pages/UploadData'
 import BoothStats from './pages/BoothStats'
 import VoterList from './pages/VoterList'
+import Simulator from './pages/Simulator'
+import GeoSpatialMap from './pages/Map'
 
 function ProtectedRoute({ children }) {
     const { user, loading } = useAuth()
@@ -36,6 +38,8 @@ export default function App() {
                     <Route path="upload" element={<UploadData />} />
                     <Route path="booths" element={<BoothStats />} />
                     <Route path="voters" element={<VoterList />} />
+                    <Route path="simulator" element={<Simulator />} />
+                    <Route path="map" element={<GeoSpatialMap />} />
                 </Route>
                 <Route path="*" element={<Navigate to="/overview" replace />} />
             </Routes>
