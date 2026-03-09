@@ -1,0 +1,11 @@
+voter_id,name,age,gender,occupation,income,booth_id,address,constituency,education,phone,key_issue
+V1001,Aarav Kumar,28,Male,Software Engineer,600000,BOOTH01,"12 Gandhi Street, Ward 1",Perundurai Constituency,Bachelor,9876500001,Employment
+V1002,Diya Sharma,34,Female,Teacher,420000,BOOTH02,"45 Nehru Nagar, Ward 2",Perundurai Constituency,Master,9876500002,Education
+V1003,Rahul Verma,45,Male,Farmer,300000,BOOTH03,"78 Lake Road, Ward 3",Perundurai Constituency,High School,9876500003,Agriculture Support
+V1004,Meera Nair,29,Female,Nurse,380000,BOOTH04,"22 Temple Street, Ward 4",Perundurai Constituency,Diploma,9876500004,Healthcare
+V1005,Karthik Raj,39,Male,Business Owner,750000,BOOTH05,"90 Market Road, Ward 5",Perundurai Constituency,Bachelor,9876500005,Infrastructure
+V1006,Priya Singh,23,Female,Student,120000,BOOTH01,"14 Park Avenue, Ward 1",Perundurai Constituency,Undergraduate,9876500006,Education
+V1007,Arjun Das,31,Male,Electrician,280000,BOOTH02,"67 River Side, Ward 2",Perundurai Constituency,Diploma,9876500007,Electricity
+V1008,Sneha Iyer,50,Female,Homemaker,150000,BOOTH03,"10 Hill View, Ward 3",Perundurai Constituency,High School,9876500008,Water Supply
+V1009,Vikram Patel,42,Male,Police Officer,500000,BOOTH04,"33 Station Road, Ward 4",Perundurai Constituency,Bachelor,9876500009,Security
+V1010,Anjali Menon,37,Female,Bank Clerk,460000,BOOTH05,"81 MG Colony, Ward 5",Perundurai Constituency,Master,9876500010,Inflation
